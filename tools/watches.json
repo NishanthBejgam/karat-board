@@ -61,7 +61,7 @@
       "url": "https://brands.yourcardjourney.store/mokobara/products.json",
       "link": "https://brands.yourcardjourney.store/mokobara/",
       "rule": "above",
-      "above": 75.0,
+      "above": 70.0,
       "repeat_h": 24,
       "rise_pts": 2.0
     },
