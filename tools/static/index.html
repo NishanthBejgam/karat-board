@@ -335,6 +335,19 @@
       .mkt .q { align-items: center; }
       .brand-mark { width: 38px; height: 38px; border-radius: 11px; }
       .brand-word { font-size: 19px; }
+      /* Brand + actions must share row one on every phone width (360 px
+         Androids wrapped the bell and theme onto a line of their own). */
+      .topbar-inner .brand { flex: 1 1 auto; min-width: 0; gap: 10px; }
+      .brand-text { min-width: 0; }
+      .brand-tag { font-size: 9px; letter-spacing: .08em; overflow: hidden; text-overflow: ellipsis; }
+      .topbar-actions { flex: 0 0 auto; gap: 6px; }
+      .topbar-actions .alert-btn, .topbar-actions .icon-btn { width: 34px; height: 34px; }
+    }
+    @media (max-width: 380px) {
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark svg { width: 21px; height: 21px; }
+      .brand-word { font-size: 18px; }
+      .topbar-inner { padding: 10px 12px; }
       .wrap { padding: 0 14px 32px; }
       .heads { gap: 10px; margin: 16px 0 14px; }
       .board { grid-template-columns: 1fr; }
