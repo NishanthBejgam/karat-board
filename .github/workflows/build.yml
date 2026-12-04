@@ -28,6 +28,10 @@ on:
     # repo. Extra runs only re-read the merchants that cost nothing.
     - cron: "17 * * * *"
     - cron: "47 * * * *"
+    # 12-2 AM IST: run the watches (Mokobara 70%) ~6 min after each 15-min brands refresh
+    - cron: "36,51 18 * * *"
+    - cron: "6,21,36,51 19 * * *"
+    - cron: "6,21,36 20 * * *"
   workflow_dispatch:
     inputs:
       alert_pct:
