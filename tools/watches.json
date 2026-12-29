@@ -6,6 +6,7 @@
     "Rules: 'above' fires when an item's value >= 'above'.",
     "       'jump' fires when value >= its own average over the last 'window_days'",
     "       days (needs 'min_days' days of history) + 'jump_pts' points.",
+    "       'feed' fires for every entry the source lists (the source decides).",
     "repeat_h: re-send a still-firing item after N hours; a rise of 'rise_pts' sends at once."
   ],
   "watches": [
@@ -52,6 +53,17 @@
       "min_value": 3.0,
       "repeat_h": 24,
       "rise_pts": 1.0
+    },
+    {
+      "id": "giftdeals-changes",
+      "enabled": true,
+      "title": "🎁 GIFT CARD DEAL: UP, BACK OR NEW",
+      "source": "giftdeals_feed",
+      "url": "https://giftdeals.yourcardjourney.workers.dev/api/alerts",
+      "link": "https://giftdeals.yourcardjourney.store",
+      "rule": "feed",
+      "max_age_h": 6,
+      "repeat_h": 48
     },
     {
       "id": "mokobara-75",

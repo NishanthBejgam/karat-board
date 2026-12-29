@@ -24,6 +24,7 @@ Environment:
 """
 
 import datetime
+import html
 import io
 import json
 import os
@@ -100,6 +101,18 @@ def src_giftdeals(w):
         if len(title) > 44:
             title = title[:42].rstrip() + "…"
         out.append({"key": c["key"], "name": title or c["brand"], "value": round(best, 2)})
+    return out
+
+
+def src_giftdeals_feed(w):
+    """GiftDeals' own list of discounts that went up, came back or are new
+    (its tools/alerts.py decides; each entry has its own id, so it is sent once)."""
+    out = []
+    for a in fetch(w["url"]).get("alerts", []):
+        if time.time() - a["at"] <= w.get("max_age_h", 6) * 3600:
+            out.append({"key": a["id"], "name": "%s %s%%" % (html.escape(a["name"], quote=False), _pct(a["pct"])),
+                        "value": a["pct"], "why0": html.escape(a["why"], quote=False),
+                        "note": a.get("note"), "url": a.get("url")})
     return out
 
 
@@ -235,7 +248,7 @@ def src_goldboard(w):
 
 
 SOURCES = {"giftdeals": src_giftdeals, "brands": src_brands, "whichbike": src_whichbike,
-           "goldboard": src_goldboard}
+           "goldboard": src_goldboard, "giftdeals_feed": src_giftdeals_feed}
 
 
 # -------------------------------------------------------------------- rules
@@ -268,7 +281,11 @@ def rule_under_gold(w, it, hist):
         return "<b>Arbitrage ₹%s</b>" % _rs(it["value"])
 
 
-RULES = {"above": rule_above, "coupon_above": rule_coupon, "jump": rule_jump,
+def rule_feed(w, it, hist):
+    return it["why0"]                              # the source already decided
+
+
+RULES = {"above": rule_above, "feed": rule_feed, "coupon_above": rule_coupon, "jump": rule_jump,
          "under_gold": rule_under_gold}
 KEEPS_HISTORY = {"jump"}
 
